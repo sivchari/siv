@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Build every deck under decks/ into <outdir>/slides/<slug>/ for publishing.
+#
+#   ./scripts/build-all.sh <outdir>     (e.g. ../public after `hugo`)
+#
+# Speaker notes are ALWAYS stripped (--without-notes); check-notes.sh verifies it.
+# Per-deck SPA rewrites are merged into <outdir>/_redirects, because Cloudflare
+# Pages only reads _redirects at the site root.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+outdir="${1:?usage: build-all.sh <outdir>}"
+mkdir -p "$outdir"
+outdir="$(cd "$outdir" && pwd)"
+jobs="${JOBS:-4}"
+
+build_one() {
+  local root="$1" outdir="$2" slug="$3"
+  local dest="$outdir/slides/$slug"
+  "$root/scripts/render-pages.sh" "$slug"
+  if ! (cd "$root" && pnpm exec slidev build "decks/$slug/slides.md" \
+    --without-notes --base "/slides/$slug/" --out "$dest") >"$root/.build-$slug.log" 2>&1; then
+    cat "$root/.build-$slug.log" >&2
+    echo "FAILED: $slug" >&2
+    return 1
+  fi
+  rm -f "$root/.build-$slug.log"
+  echo "built $slug"
+}
+export -f build_one
+
+# A deck is a directory with slides.md; directories starting with "_" are templates.
+find "$root/decks" -mindepth 2 -maxdepth 2 -name slides.md ! -path '*/decks/_*' |
+  xargs -n1 dirname | xargs -n1 basename | sort |
+  xargs -P "$jobs" -I{} bash -c 'build_one "$@"' _ "$root" "$outdir" {}
+
+# Merge rewrites: one line per deck, appended to the site-wide _redirects.
+for f in "$outdir"/slides/*/_redirects; do
+  [[ -f "$f" ]] || continue
+  cat "$f" >>"$outdir/_redirects"
+  rm "$f"
+done
