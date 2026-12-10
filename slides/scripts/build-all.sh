@@ -38,8 +38,11 @@ find "$root/decks" -mindepth 2 -maxdepth 2 -name slides.md ! -path '*/decks/_*' 
 # Slidev's own per-deck _redirects targets .../index.html, which Pages answers
 # with a 308 to the directory, so the rewrite never applies. Target the
 # directory instead and drop Slidev's file.
+# Pages applies _redirects before static assets, so a splat (/*) would also
+# rewrite pages/*.jpg and assets/*.js to HTML. :page matches one path segment
+# only (/slides/<slug>/12, /overview), leaving nested assets untouched.
 for dir in "$outdir"/slides/*/; do
   slug="$(basename "$dir")"
   rm -f "$dir/_redirects"
-  printf '/slides/%s/* /slides/%s/ 200\n' "$slug" "$slug" >>"$outdir/_redirects"
+  printf '/slides/%s/:page /slides/%s/ 200\n' "$slug" "$slug" >>"$outdir/_redirects"
 done
