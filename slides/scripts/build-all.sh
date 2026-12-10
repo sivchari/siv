@@ -34,9 +34,12 @@ find "$root/decks" -mindepth 2 -maxdepth 2 -name slides.md ! -path '*/decks/_*' 
   xargs -n1 dirname | xargs -n1 basename | sort |
   xargs -P "$jobs" -I{} bash -c 'build_one "$@"' _ "$root" "$outdir" {}
 
-# Merge rewrites: one line per deck, appended to the site-wide _redirects.
-for f in "$outdir"/slides/*/_redirects; do
-  [[ -f "$f" ]] || continue
-  cat "$f" >>"$outdir/_redirects"
-  rm "$f"
+# SPA rewrites, one per deck, appended to the site-wide _redirects.
+# Slidev's own per-deck _redirects targets .../index.html, which Pages answers
+# with a 308 to the directory, so the rewrite never applies. Target the
+# directory instead and drop Slidev's file.
+for dir in "$outdir"/slides/*/; do
+  slug="$(basename "$dir")"
+  rm -f "$dir/_redirects"
+  printf '/slides/%s/* /slides/%s/ 200\n' "$slug" "$slug" >>"$outdir/_redirects"
 done
