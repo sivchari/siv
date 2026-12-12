@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # PRs from this repo get a Cloudflare Pages preview deployment (branch alias),
+  # so /slides/<slug>/<page> deep links can be checked before merging.
+  pull_request:
 
 jobs:
   deploy:
@@ -12,11 +15,31 @@ jobs:
       contents: read
       deployments: write
     steps:
+      # Submodules are fetched separately: slides/ is the private repo
+      # sivchari/siv-slides, readable only with its deploy key, and passing that
+      # key here would make checkout try (and fail) to fetch this repo with it.
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: false
           fetch-depth: 0
+
+      - name: Checkout theme
+        run: git submodule update --init themes/PaperMod
+
+      - name: Resolve pinned slides commit
+        id: slides
+        run: echo "sha=$(git rev-parse HEAD:slides)" >> "$GITHUB_OUTPUT"
+
+      # Builds exactly the commit pinned by the submodule pointer, never the
+      # latest siv-slides, so nothing is published until that pointer is bumped.
+      - name: Checkout slides (private)
+        uses: actions/checkout@v4
+        with:
+          repository: sivchari/siv-slides
+          ref: ${{ steps.slides.outputs.sha }}
+          path: slides
+          ssh-key: ${{ secrets.SLIDES_DEPLOY_KEY }}
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -49,11 +72,47 @@ jobs:
       - name: Build
         run: hugo --gc --minify
 
+      - name: Install poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: slides/package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: slides/pnpm-lock.yaml
+
+      # Only decks listed on the Talks page are published. An unknown slug fails
+      # the build instead of shipping a dead link.
+      - name: Collect published slugs
+        id: talks
+        run: |
+          set -euo pipefail
+          slugs=$(grep -ohE '\{\{< slides "[^"]+" >\}\}' content/*/talks/index.md | cut -d'"' -f2 | sort -u | tr '\n' ' ')
+          echo "Publishing: $slugs"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+
+      - name: Build slides
+        run: |
+          set -euo pipefail
+          pnpm -C slides install --frozen-lockfile
+          slides/scripts/build-all.sh public ${{ steps.talks.outputs.slugs }}
+
+      # Speaker notes must never be published. build-all.sh always passes
+      # --without-notes; this re-checks the output and fails the deploy on a leak.
+      - name: Check speaker notes are not published
+        run: slides/scripts/check-notes.sh public ${{ steps.talks.outputs.slugs }}
+
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        # cloudflare/pages-action was removed from GitHub; wrangler-action is its successor.
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: siv
-          directory: public
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy public --project-name=siv --branch=${{ github.head_ref || github.ref_name }}
