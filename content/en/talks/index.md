@@ -4,88 +4,112 @@ title: "Talks"
 
 ## 2026
 
+### The World "haro", Our In-house Background Agent, Aims For
+
+Software Factory and Harness Practice LT
+
+{{< slides "haro-background-agent" >}}
+
+### Your Tests Pass, But Do They Work? Mutation Testing in Go with gomu
+
+GoLab 2026
+
+{{< slides "golab-2026" >}}
+
+### Big/Tiny GOTOOLCHAIN
+
+TinyGo Conference 2026
+
+{{< slides "big-tiny-gotoolchain" >}}
+
+### Making go test Faster
+
+layerx.go #5
+
+{{< slides "faster-go-test" >}}
+
 ### Go 1.26 Release Party
 
-{{< speakerdeck "20cfa94bfea84cbda038331cd4c236d6" >}}
+{{< slides "go-1-26-release-party" >}}
 
 ### Who tests the Tests ?
 
 Go Conference mini 2026 in Sendai
 
-{{< speakerdeck "556b6c20df59499f8871c110a126e01b" >}}
+{{< slides "who-tests-the-tests" >}}
 
 ## 2025
 
 ### Google Developer Group - DevFest Tokyo 2025
 
-{{< speakerdeck "6993c257b730470295668c50a9cb9783" >}}
+{{< slides "devfest-tokyo-2025" >}}
 
 ### Go1.25 Release Party ~ nil pointer bug ~
 
-{{< speakerdeck "8d30431664dd4876b670306de5781afd" >}}
+{{< slides "go-1-25-release-party-nil-pointer-bug" >}}
 
 ### govalid ~ Type-safe validation tool ~
 
-{{< speakerdeck "ff70775a01a546cba8d6b3eb40e7f83e" >}}
+{{< slides "govalid" >}}
 
 ### Static Analysis x Kubernetes API Conventions = Kube API Linter
 
-{{< speakerdeck "8c5435b31a5442c081609b028627af80" >}}
+{{< slides "kube-api-linter" >}}
 
 ### What's GOCACHEPROG ?
 
-{{< speakerdeck "d2b3fea7eda44f688125e2eea9f2f3c3" >}}
+{{< slides "whats-gocacheprog" >}}
 
 ## 2024
 
 ### Visualization Go scheduler by gosched-simulator
 
-{{< speakerdeck "774c68ba598d4f36964f9ee6a624b31a" >}}
+{{< slides "gosched-simulator" >}}
 
 ### Comfortable OSS Life with gh_extensions
 
-{{< speakerdeck "66d1472695ee42f2a60e2bec6e9149e8" >}}
+{{< slides "gh-extensions" >}}
 
 ### Getting Started with protoc plugin
 
-{{< speakerdeck "fa79314e96a64de9add3d91960ffa0c8" >}}
+{{< slides "protoc-plugin" >}}
 
 ### Deep dive into runtime features provided by Go1.22
 
-{{< speakerdeck "ff89cff40d504e359e18b59d75792126" >}}
+{{< slides "go-1-22-runtime-features" >}}
 
 ### Go 1.22 range over func/range over int
 
-{{< speakerdeck "3fdf5eaaae3d4f9ca84157b090051f31" >}}
+{{< slides "go-1-22-range-over-func-int" >}}
 
 ## 2023
 
 ### GopherCon 2023 recap
 
-{{< speakerdeck "fe2f26a818244b36bb829b780f01682b" >}}
+{{< slides "gophercon-2023-recap" >}}
 
 ### Dive into arena package ~ Go 1.20 release party ~
 
-{{< speakerdeck "472ddbe068c24287b41b417543f6a585" >}}
+{{< slides "arena-package" >}}
 
 ### What's context package
 
-{{< speakerdeck "0dd58f6004f54f68a0c0abe4d2c36679" >}}
+{{< slides "whats-context-package" >}}
 
 ### Introduction to zero (planned for Go 1.22)
 
 Go Conference mini 2023 in Kyoto
 
-{{< speakerdeck "b9ca934c03e24bccbae9d2fbe38e8b6d" >}}
+{{< slides "go-1-22-zero" >}}
 
 ### Dive into testing package ~ Part of Fuzzing Test ~
 
-{{< speakerdeck "d744a6cd19704758a9e4ad8d81c4ed58" >}}
+{{< slides "testing-package-fuzzing" >}}
 
 ### How database/sql works
 
-{{< speakerdeck "edbe566c6b1e4299afe2f2b445bbfcb8" >}}
+{{< slides "database-sql" >}}
 
 ### How goroutines work
 
-{{< speakerdeck "4ece8b0ff9d34aabbafac8adfe831927" >}}
+{{< slides "goroutine" >}}

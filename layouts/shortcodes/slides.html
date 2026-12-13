@@ -1,0 +1,16 @@
+{{- /* Embed a self-hosted Slidev deck built into /slides/<slug>/ (see slides/README.md). */ -}}
+{{- $slug := .Get 0 -}}
+{{- $url := printf "/slides/%s/" $slug -}}
+<div class="slides-embed" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1rem 0 0.25rem;">
+  <iframe
+    class="slides-iframe"
+    src="{{ $url }}"
+    title="{{ $slug }}"
+    loading="lazy"
+    allowfullscreen="true"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px;">
+  </iframe>
+</div>
+<p style="margin: 0 0 1rem; font-size: 0.9em;">
+  <a href="{{ $url }}" target="_blank" rel="noopener">{{ if eq .Page.Language.Lang "ja" }}スライドを開く{{ else }}Open slides{{ end }}</a>
+</p>
