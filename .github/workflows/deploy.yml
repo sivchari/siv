@@ -75,17 +75,10 @@ jobs:
       - name: Install poppler-utils
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          package_json_file: slides/package.json
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: pnpm
-          cache-dependency-path: slides/pnpm-lock.yaml
+          bun-version: '1.4.5'
 
       # Only decks listed on the Talks page are published. An unknown slug fails
       # the build instead of shipping a dead link.
@@ -100,7 +93,7 @@ jobs:
       - name: Build slides
         run: |
           set -euo pipefail
-          pnpm -C slides install --frozen-lockfile
+          (cd slides && bun install --frozen-lockfile)
           slides/scripts/build-all.sh public ${{ steps.talks.outputs.slugs }}
 
       # Speaker notes must never be published. build-all.sh always passes
