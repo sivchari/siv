@@ -72,8 +72,10 @@ jobs:
       - name: Build
         run: hugo --gc --minify
 
+      # poppler-data maps Japanese CID fonts (Adobe-Japan1); without it pdftoppm
+      # drops their text. It is only a Recommends, so name it explicitly.
       - name: Install poppler-utils
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils poppler-data
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
