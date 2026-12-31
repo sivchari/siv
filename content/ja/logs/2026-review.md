@@ -2,7 +2,7 @@
 title: "2026 年の振り返り"
 author: sivchari
 date: 2026-12-31
-draft: true
+draft: false
 ---
 
 4 月に LayerX に入って haro を作り、9 月には 3 年間務めた Go Conference の Chair を引き継ぎました。11 月にはイタリアで初めて海外登壇もしました。
