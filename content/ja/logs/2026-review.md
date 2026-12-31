@@ -2,6 +2,7 @@
 title: "2026 年の振り返り"
 author: sivchari
 date: 2026-12-31
+tags: ["2026"]
 categories: ["振り返り"]
 draft: false
 ---
